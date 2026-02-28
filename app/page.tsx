@@ -6,6 +6,7 @@ import ExperienceSection from './components/sections/ExperienceSection';
 import EducationSection from './components/sections/EducationSection';
 import CertificationsSection from './components/sections/CertificationsSection';
 import ContactSection from './components/sections/ContactSection';
+import AnimatedSection from './components/AnimatedSection';
 
 /**
  * Home Page
@@ -15,32 +16,48 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <div className="min-h-screen flex items-center pt-20 md:pt-0 px-4 md:px-8">
-        <div className="container-max w-full">
-          <HeroSection />
+      <AnimatedSection>
+        <div className="min-h-screen flex items-center pt-20 md:pt-0 px-4 md:px-8">
+          <div className="container-max w-full">
+            <HeroSection />
+          </div>
         </div>
-      </div>
+      </AnimatedSection>
 
       {/* Profile Section */}
-      <ProfileSection />
+      <AnimatedSection>
+        <ProfileSection />
+      </AnimatedSection>
 
       {/* Featured Projects Section */}
-      <FeaturedProjectsSection />
+      <AnimatedSection>
+        <FeaturedProjectsSection />
+      </AnimatedSection>
 
       {/* Data Science Projects Section */}
-      <DataScienceProjectsSection />
+      <AnimatedSection>
+        <DataScienceProjectsSection />
+      </AnimatedSection>
 
       {/* Experience Section */}
-      <ExperienceSection />
+      <AnimatedSection>
+        <ExperienceSection />
+      </AnimatedSection>
 
       {/* Education Section */}
-      <EducationSection />
+      <AnimatedSection>
+        <EducationSection />
+      </AnimatedSection>
 
       {/* Certifications Section */}
-      <CertificationsSection />
+      <AnimatedSection>
+        <CertificationsSection />
+      </AnimatedSection>
 
       {/* Contact Section */}
-      <ContactSection />
+      <AnimatedSection>
+        <ContactSection />
+      </AnimatedSection>
     </>
   );
 }

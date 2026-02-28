@@ -1,0 +1,31 @@
+.gradient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(255,255,255,0.08), transparent 60%),
+    linear-gradient(120deg, #0a0a0a 0%, #0a0a0a 100%);
+  animation: shift 20s ease infinite;
+}
+
+@keyframes shift {
+  0% {
+    background-position: 0% 0%, 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%, 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%, 0% 0%;
+  }
+}
+
+/* noise overlay via pseudo-element */
+.gradient-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/noise.png');
+  opacity: 0.1;
+  pointer-events: none;
+}

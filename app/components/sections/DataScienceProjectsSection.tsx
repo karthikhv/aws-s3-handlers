@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Tag from '../ui/Tag';
+import AnimatedSection from '../AnimatedSection';
 
 /**
  * Data Science Projects Section
@@ -59,14 +60,6 @@ const DataScienceProjectsSection: React.FC = () => {
     },
   };
 
-  const projectVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 },
-    },
-  };
 
   return (
     <section className="py-20 md:py-32 border-t border-dark-border">
@@ -92,12 +85,7 @@ const DataScienceProjectsSection: React.FC = () => {
             variants={containerVariants}
           >
             {projects.map((project, index) => (
-              <motion.div
-                key={index}
-                className="border border-dark-border rounded-lg p-6 md:p-8 hover:border-light-muted transition-all duration-300"
-                variants={projectVariants}
-                whileHover={{ y: -4 }}
-              >
+              <AnimatedSection key={index} className="border border-dark-border rounded-lg p-6 md:p-8 hover:border-light-muted transition-all duration-300">
                 <h3 className="text-lg md:text-xl font-bold text-light-text mb-4">
                   {project.title}
                 </h3>
@@ -109,7 +97,7 @@ const DataScienceProjectsSection: React.FC = () => {
                     <Tag key={i} label={tag} variant="secondary" />
                   ))}
                 </div>
-              </motion.div>
+              </AnimatedSection>
             ))}
           </motion.div>
         </motion.div>

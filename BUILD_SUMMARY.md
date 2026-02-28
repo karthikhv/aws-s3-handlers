@@ -33,14 +33,22 @@
 ### Reusable UI Components (5 files)
 ✅ `app/components/ui/Button.tsx` - Minimal button component
 ✅ `app/components/ui/Tag.tsx` - Technology tag labels
-✅ `app/components/ui/ProjectCard.tsx` - Alternating project layouts
+✅ `app/components/ui/ProjectCard.tsx` - GitHub project card (dark, hover-scale)
 ✅ `app/components/ui/TimelineItem.tsx` - Experience timeline
 ✅ `app/components/ui/SkillGrid.tsx` - Skill grid layout
+
+### Animation & Interaction Components (6 files)
+✅ `app/components/AnimatedSection.tsx` - Scroll-triggered fade-up wrapper
+✅ `app/components/MagneticButton.tsx` - Button with magnetic hover follow
+✅ `app/components/ParallaxText.tsx` - Parallax depth text effect
+✅ `app/components/ProjectCard3D.tsx` - 3D tilt + gradient border card
+✅ `app/components/ScrollProgress.tsx` - Top-bar scroll progress indicator
+✅ `app/components/GradientBackground.tsx` - Animated mesh + mouse glow + noise
 
 ### Section Components (8 files)
 ✅ `app/components/sections/HeroSection.tsx` - Hero with large typography
 ✅ `app/components/sections/AboutSection.tsx` - Bio and tech stack
-✅ `app/components/sections/FeaturedProjectsSection.tsx` - Featured projects
+✅ `app/components/sections/FeaturedProjectsSection.tsx` - Projects grid (now GitHub-driven)
 ✅ `app/components/sections/DataScienceProjectsSection.tsx` - Analytics projects
 ✅ `app/components/sections/ExperienceSection.tsx` - Professional timeline
 ✅ `app/components/sections/EducationSection.tsx` - Education section
@@ -72,10 +80,22 @@
 
 ## 🎨 Design Features Implemented
 
+### Premium Animated Experience
+- ✅ Smooth physics-based scrolling using Lenis
+- ✅ Full‑screen animated gradient mesh with noise and mouse glow
+- ✅ Scroll progress bar at top
+- ✅ Section‑based reveal animations with staggered children
+- ✅ Parallax depth on hero text and background
+- ✅ Magnetic hover buttons and floating profile image
+- ✅ 3D tilt project cards with gradient border glow
+- ✅ Animated underline links and hover effects throughout
+- ✅ Floating navbar with backdrop blur and float animation
+- ✅ Fade‑in page load transition and smooth easing everywhere
+
 ### Minimal Aesthetic
-- ✅ Black background (#0a0a0a) with off-white text (#eaeaea)
-- ✅ Generous whitespace and large typography
-- ✅ Minimal, clean borders and subtle colors
+- ✅ Black background (#0a0a0a) with off-white text (#f5f5f5)
+- ✅ Generous whitespace and huge typography
+- ✅ Clean grid-based layouts
 - ✅ Brutalist design philosophy
 
 ### Typography
@@ -123,19 +143,15 @@
   - Web Development (7 skills)
   - Data Science & Engineering (10 skills)
 
-### ✅ 02. Featured Projects Section
-- 5 featured projects with alternating layouts
-- Each project has:
+### ✅ 02. Selected Projects Section (GitHub-driven)
+- Dynamic grid loaded from `/data/projects.ts` (16 repositories)
+- Minimal two-column responsive layout with subtle hover animation
+- Each card includes:
   - Title
-  - Description
-  - Technology tags
-  - External links where applicable
-- Projects:
-  1. Drydrnks (Shopify)
-  2. iOceane (WordPress)
-  3. Organic Express (Shopify)
-  4. SmartTab Toolkit (Chrome Extension)
-  5. GDP Predictor with AI
+  - One-line description
+  - Tech stack tags
+  - "View Repository →" button opening GitHub link
+- Source repositories list maintained in documentation, updated separately
 
 ### ✅ 03. Data Science Projects Section
 - 6 data science projects in grid layout

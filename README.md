@@ -4,15 +4,20 @@ A production-ready, minimal personal portfolio website built with modern web tec
 
 ## 🎨 Design Inspiration
 
-Design follows minimalist brutalism aesthetic inspired by [Nick Velten's portfolio](https://www.nickvelten.nl/).
+Design follows minimalist brutalism aesthetic inspired by [Nick Velten's portfolio](https://www.nickvelten.nl/) with an added premium animation layer.
 
 **Key Design Features:**
-- Minimal black/white theme (#0a0a0a background, #eaeaea text)
-- Bold, large typography
+- Minimal black/white theme (#0a0a0a background, #f5f5f5 text)
+- Bold, huge typography with cinematic scale
 - Clean grid-based layouts
-- Generous whitespace
-- Subtle scroll animations
-- Section numbering (01., 02., etc.)
+- Generous whitespace and premium white space
+- Smooth physics-based scrolling (Lenis)
+- Scroll storytelling with motion hierarchy and parallax depth
+- Section-based reveals with staggered children
+- Mouse-follow glow and noise texture overlay
+- Floating navbar with blur backdrop
+- Magnetic buttons, 3D tilt project cards, animated underline links
+- Animated gradient background and page transition
 - Responsive mobile-first design
 
 ## 🚀 Tech Stack
@@ -22,6 +27,8 @@ Design follows minimalist brutalism aesthetic inspired by [Nick Velten's portfol
 - **TypeScript** - Type-safe development
 - **Tailwind CSS** - Utility-first styling
 - **Framer Motion** - Smooth scroll animations and interactions
+- **Lenis** - Smooth, physics-based scrolling
+- **React Icons** - Lightweight icon set for UI accents
 
 **Development:**
 - Modern tooling optimized for both development and production
@@ -41,7 +48,7 @@ Design follows minimalist brutalism aesthetic inspired by [Nick Velten's portfol
   layout.tsx           # Root layout with metadata
   page.tsx             # Home page
 
-/public                # Static assets
+/public                # Static assets (add `noise.png` for background texture)
 
 Package.json           # Dependencies and scripts
 tsconfig.json          # TypeScript configuration
@@ -61,7 +68,7 @@ next.config.js         # Next.js configuration
 ### Page Sections
 - **HeroSection** - Large typography hero with CTAs
 - **AboutSection** - Bio and tech stack
-- **FeaturedProjectsSection** - Showcase of main projects
+- **FeaturedProjectsSection** (Projects grid) - GitHub-driven engineering & data projects
 - **DataScienceProjectsSection** - Analytics projects grid
 - **ExperienceSection** - Professional experience timeline
 - **EducationSection** - Education and qualifications
@@ -99,7 +106,7 @@ Edit the following files to customize content:
 
 - **Hero Section**: [app/components/sections/HeroSection.tsx](app/components/sections/HeroSection.tsx)
 - **About Section**: [app/components/sections/AboutSection.tsx](app/components/sections/AboutSection.tsx)
-- **Projects**: [app/components/sections/FeaturedProjectsSection.tsx](app/components/sections/FeaturedProjectsSection.tsx)
+- **Projects**: [app/components/sections/FeaturedProjectsSection.tsx](app/components/sections/FeaturedProjectsSection.tsx) (data/projects.ts drives content)
 - **Experience**: [app/components/sections/ExperienceSection.tsx](app/components/sections/ExperienceSection.tsx)
 - **Contact Info**: [app/components/sections/ContactSection.tsx](app/components/sections/ContactSection.tsx)
 

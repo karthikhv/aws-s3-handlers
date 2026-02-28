@@ -15,6 +15,7 @@ Have these ready:
 ### Step 1: Install Dependencies (1 min)
 ```bash
 npm install
+# this includes Lenis for smooth scroll and react-icons for UI accents
 ```
 
 ### Step 2: Start Development Server (1 min)

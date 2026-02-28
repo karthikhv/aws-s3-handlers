@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import MagneticButton from './MagneticButton';
 
 /**
  * Navigation Component
@@ -22,7 +23,7 @@ const Navigation: React.FC = () => {
 
   const navItems = [
     { label: 'About', href: '#about' },
-    { label: 'Work', href: '#work' },
+    { label: 'Projects', href: '#work' },
   ];
 
   return (
@@ -61,14 +62,12 @@ const Navigation: React.FC = () => {
         </div>
 
         {/* CTA Button */}
-        <motion.a
-          href="mailto:karthikhv018@gmail.com"
-          className="text-sm font-semibold text-light-text border border-light-text px-4 py-2 rounded hover:bg-light-text hover:text-dark-bg transition-all duration-300"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+        <MagneticButton
+          className="text-sm font-semibold text-light-text border border-light-text px-4 py-2 rounded"
+          onClick={() => (window.location.href = 'mailto:karthikhv018@gmail.com')}
         >
           Contact
-        </motion.a>
+        </MagneticButton>
       </div>
     </motion.nav>
   );

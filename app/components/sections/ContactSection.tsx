@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import Button from '../ui/Button';
+import MagneticButton from '../MagneticButton';
 
 /**
  * Contact Section
@@ -34,20 +34,20 @@ const ContactSection: React.FC = () => {
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={containerVariants}
-          className="max-w-3xl mx-auto text-center"
+          className="max-w-3xl mx-auto text-center space-y-12"
         >
           {/* Section Header */}
           <motion.h2
-            className="text-5xl md:text-7xl font-bold text-light-text mb-16 md:mb-20"
+            className="text-[clamp(3rem,8vw,6rem)] font-bold text-light-text"
             style={{ letterSpacing: '0.08em' }}
             variants={itemVariants}
           >
             Let's Work Together
           </motion.h2>
 
-          {/* Message */}
+          {/* Underline message */}
           <motion.p
-            className="text-light-muted text-base md:text-lg leading-relaxed mb-12 font-light"
+            className="text-light-muted text-lg md:text-xl leading-relaxed font-light"
             variants={itemVariants}
           >
             I'm always interested in hearing about new projects and opportunities.
@@ -55,67 +55,16 @@ const ContactSection: React.FC = () => {
             feel free to reach out.
           </motion.p>
 
-          {/* Contact Info */}
-          <motion.div className="space-y-8 mb-12" variants={itemVariants}>
-            <div>
-              <p className="text-sm text-light-muted uppercase tracking-wide font-semibold mb-2">Email</p>
-              <a
-                href="mailto:karthikhv018@gmail.com"
-                className="text-2xl md:text-3xl font-bold text-light-text hover:text-light-muted transition-colors"
-              >
-                karthikhv018@gmail.com
-              </a>
-            </div>
-            <div>
-              <p className="text-sm text-light-muted uppercase tracking-wide font-semibold mb-2">Phone</p>
-              <a
-                href="tel:+49015511220556"
-                className="text-2xl md:text-3xl font-bold text-light-text hover:text-light-muted transition-colors"
-              >
-                +49 015511220556
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-8 mb-12"
-            variants={itemVariants}
-          >
-            <a
-              href="https://github.com/karthikhv"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-light-text font-semibold border-b border-transparent hover:border-light-text transition-all duration-300"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/karthikhv018"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-light-text font-semibold border-b border-transparent hover:border-light-text transition-all duration-300"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://karthikhv.netlify.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-light-text font-semibold border-b border-transparent hover:border-light-text transition-all duration-300"
-            >
-              Website
-            </a>
-          </motion.div>
-
-          {/* CTA Button */}
+          {/* Magnetic CTA */}
           <motion.div variants={itemVariants}>
-            <Button
-              label="Send Me an Email"
-              href="mailto:karthikhv018@gmail.com"
-              variant="primary"
-              size="lg"
-            />
+            <MagneticButton
+              className="text-lg font-semibold text-light-text border border-light-text px-8 py-4 rounded-md animate-pulse hover:animate-none"
+              onClick={() => (window.location.href = 'mailto:karthikhv018@gmail.com')}
+              style={{ position: 'relative' }}
+            >
+              <span className="relative z-10">Email Me →</span>
+              <span className="absolute inset-0 bg-gradient-to-r from-gray-400 to-white opacity-0 group-hover:opacity-30 transition-opacity" />
+            </MagneticButton>
           </motion.div>
         </motion.div>
       </div>

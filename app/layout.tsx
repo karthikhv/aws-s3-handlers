@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
+import ScrollProgress from './components/ScrollProgress';
+import SmoothScrollProvider from './components/SmoothScrollProvider';
+import PageTransitionWrapper from './components/PageTransitionWrapper';
 import './styles/globals.css';
 
 // Uncomment for Vercel Analytics
@@ -67,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="">
       <head>
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -82,9 +85,13 @@ export default function RootLayout({
         <meta httpEquiv="x-ua-compatible" content="ie=edge" />
         <meta name="theme-color" content="#0a0a0a" />
       </head>
-      <body className="bg-dark-bg text-light-text overflow-x-hidden">
+      <body className="bg-dark-bg text-light-text overflow-x-hidden relative">
+        <SmoothScrollProvider />
+        <ScrollProgress />
         <Navigation />
-        <main className="pt-20">{children}</main>
+        <PageTransitionWrapper>
+          {children}
+        </PageTransitionWrapper>
         <Footer />
         {/* Uncomment for analytics */}
         {/* <Analytics /> */}

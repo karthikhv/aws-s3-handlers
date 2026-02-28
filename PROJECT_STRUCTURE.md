@@ -14,7 +14,7 @@ portfolio/
 │   │   ├── sections/                 # Page sections
 │   │   │   ├── HeroSection.tsx       # Hero/landing section
 │   │   │   ├── AboutSection.tsx      # About & tech stack
-│   │   │   ├── FeaturedProjectsSection.tsx  # Featured projects
+│   │   │   ├── FeaturedProjectsSection.tsx  # Projects section (data-driven grid)
 │   │   │   ├── DataScienceProjectsSection.tsx  # Analytics projects
 │   │   │   ├── ExperienceSection.tsx # Professional experience
 │   │   │   ├── EducationSection.tsx  # Education & qualifications
@@ -64,14 +64,20 @@ portfolio/
 #### UI Components (`app/components/ui/`)
 - **Button.tsx**: Minimal button with primary/secondary variants
 - **Tag.tsx**: Technology/skill labels
-- **ProjectCard.tsx**: Alternating layout for projects
+- **ProjectCard.tsx**: Reusable card for GitHub project links (dark, minimal, hover)
+- **ProjectCard3D.tsx**: 3D tilt card with glass blur & gradient border (used in projects grid)
+- **MagneticButton.tsx**: Interactive button that pulls toward cursor on hover
+- **AnimatedSection.tsx**: Wrapper for scroll-triggered fade-up animations
+- **ParallaxText.tsx**: Component that shifts text at a different scroll speed
+- **ScrollProgress.tsx**: Fixed top scroll progress bar indicator
+- **GradientBackground.tsx**: Full-screen animated gradient mesh + noise overlay
 - **TimelineItem.tsx**: Vertical timeline for experience
 - **SkillGrid.tsx**: Grid layout for organizing skills
 
 #### Section Components (`app/components/sections/`)
 - **HeroSection.tsx**: Landing hero with typography
 - **AboutSection.tsx**: Bio and tech stack
-- **FeaturedProjectsSection.tsx**: Showcase projects
+- **FeaturedProjectsSection.tsx**: Grid of repository links driven by `data/projects.ts`
 - **DataScienceProjectsSection.tsx**: Analytics projects grid
 - **ExperienceSection.tsx**: Professional timeline
 - **EducationSection.tsx**: Degrees and qualifications

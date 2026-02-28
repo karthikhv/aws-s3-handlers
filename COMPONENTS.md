@@ -249,25 +249,34 @@ Bio and tech stack in grid layout.
 
 ---
 
-### FeaturedProjectsSection
+### FeaturedProjectsSection (renamed Projects Section)
 **File**: `app/components/sections/FeaturedProjectsSection.tsx`
 
-Showcases main projects with alternating layouts.
+A premium grid of GitHub repositories driven from `/data/projects.ts`.
+Cards are 3D-tilt, glass-blur panels with gradient-border glow on hover. Section uses `AnimatedSection` for staggered reveal.
 
-**To Add Projects**:
-```typescript
-const projects = [
-  {
-    title: 'Project Name',
-    description: 'Project description...',
-    tags: ['Tag1', 'Tag2'],
-    linkLabel: 'View Project',
-    linkHref: 'https://...',
-    isExternal: true,
-  },
-  // Add more...
-];
+**To Add / Update Projects**:
+1. Update `/data/projects.ts` with objects:
+```ts
+{
+  title: string;
+  description: string;
+  tech: string[];
+  githubUrl: string;
+}
 ```
+2. No other changes are required; the component maps automatically.
+
+---
+
+### New Utility Components
+
+- **AnimatedSection** (`app/components/AnimatedSection.tsx`): Wraps content in a scroll-triggered fade-up animation with staggered children.
+- **MagneticButton** (`app/components/MagneticButton.tsx`): Button that subtly moves toward the cursor when hovered.
+- **ParallaxText** (`app/components/ParallaxText.tsx`): Moves text at a different scroll speed to create depth.
+- **ProjectCard3D** (`app/components/ProjectCard3D.tsx`): Enhanced project card with 3D tilt, gradient border and glass blur.
+- **ScrollProgress** (`app/components/ScrollProgress.tsx`): Slim progress bar at top reflecting scroll position.
+- **GradientBackground** (`app/components/GradientBackground.tsx`): Animated mesh background with mouse-follow glow and noise overlay.
 
 ---
 
@@ -275,6 +284,8 @@ const projects = [
 **File**: `app/components/sections/DataScienceProjectsSection.tsx`
 
 Grid display of analytics projects.
+
+(Unaffected by the GitHub-driven engineering projects update.)
 
 **To Add Projects**:
 Add items to the `projects` array with structure:
